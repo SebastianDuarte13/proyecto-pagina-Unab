@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mi Portal U - Iniciar Sesión</title>
+    <link rel="stylesheet" href="styles/global.css">
+    <link rel="stylesheet" href="styles/auth.css">
+    <link href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;600;700;800&family=Poppins:wght@500;600;700&display=swap" rel="stylesheet">
+</head>
+<body class="auth-body">
+    <div class="auth-container">
+        <div class="auth-left">
+            <div class="auth-branding">
+                <svg width="80" height="80" viewBox="0 0 80 80" fill="none">
+                    <rect width="80" height="80" rx="16" fill="#e9a427"/>
+                    <path d="M40 20L56 36V60H48V44H32V60H24V36L40 20Z" fill="white"/>
+                </svg>
+                <h1 class="auth-brand-title">Mi Portal U</h1>
+                <p class="auth-brand-subtitle">Universidad Autónoma de Bucaramanga</p>
+            </div>
+            <div class="auth-hero">
+                <h2 class="auth-hero-title">Gestiona tus Horas Libres y Eventos</h2>
+                <ul class="auth-features">
+                    <li>
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+                            <circle cx="12" cy="12" r="10" stroke="#84d800" stroke-width="2"/>
+                            <path d="M8 12L11 15L16 9" stroke="#84d800" stroke-width="2" stroke-linecap="round"/>
+                        </svg>
+                        Control total de tus Horas Libres
+                    </li>
+                    <li>
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+                            <circle cx="12" cy="12" r="10" stroke="#84d800" stroke-width="2"/>
+                            <path d="M8 12L11 15L16 9" stroke="#84d800" stroke-width="2" stroke-linecap="round"/>
+                        </svg>
+                        Inscripción a eventos en un clic
+                    </li>
+                    <li>
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+                            <circle cx="12" cy="12" r="10" stroke="#84d800" stroke-width="2"/>
+                            <path d="M8 12L11 15L16 9" stroke="#84d800" stroke-width="2" stroke-linecap="round"/>
+                        </svg>
+                        Certificados digitales disponibles
+                    </li>
+                    <li>
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+                            <circle cx="12" cy="12" r="10" stroke="#84d800" stroke-width="2"/>
+                            <path d="M8 12L11 15L16 9" stroke="#84d800" stroke-width="2" stroke-linecap="round"/>
+                        </svg>
+                        Notificaciones de próximos eventos
+                    </li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="auth-right">
+            <div class="auth-form-container">
+                <div class="auth-form-header">
+                    <h2 class="auth-form-title">Iniciar Sesión</h2>
+                    <p class="auth-form-subtitle">Ingresa tus credenciales institucionales</p>
+                </div>
+
+                <form id="loginForm" class="auth-form" onsubmit="handleLogin(event)">
+                    <div class="form-group">
+                        <label for="email" class="form-label">Correo Institucional</label>
+                        <div class="input-group">
+                            <svg class="input-icon" width="20" height="20" viewBox="0 0 20 20" fill="none">
+                                <path d="M3 6L10 11L17 6M3 6V14C3 14.5 3.5 15 4 15H16C16.5 15 17 14.5 17 14V6M3 6C3 5.5 3.5 5 4 5H16C16.5 5 17 5.5 17 6" stroke="currentColor" stroke-width="1.5"/>
+                            </svg>
+                            <input 
+                                type="email" 
+                                id="email" 
+                                name="email" 
+                                class="form-input"
+                                placeholder="ejemplo@unab.edu.co"
+                                required
+                            >
+                        </div>
+                        <span class="form-error" id="emailError"></span>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="password" class="form-label">Contraseña</label>
+                        <div class="input-group">
+                            <svg class="input-icon" width="20" height="20" viewBox="0 0 20 20" fill="none">
+                                <rect x="4" y="9" width="12" height="8" rx="1" stroke="currentColor" stroke-width="1.5"/>
+                                <path d="M7 9V6C7 4.3 8.3 3 10 3C11.7 3 13 4.3 13 6V9" stroke="currentColor" stroke-width="1.5"/>
+                            </svg>
+                            <input 
+                                type="password" 
+                                id="password" 
+                                name="password" 
+                                class="form-input"
+                                placeholder="••••••••"
+                                required
+                            >
+                            <button type="button" class="toggle-password" onclick="togglePassword()">
+                                <svg id="eyeIcon" width="20" height="20" viewBox="0 0 20 20" fill="none">
+                                    <path d="M10 7C8.3 7 7 8.3 7 10C7 11.7 8.3 13 10 13C11.7 13 13 11.7 13 10C13 8.3 11.7 7 10 7Z" stroke="currentColor" stroke-width="1.5"/>
+                                    <path d="M10 3C5 3 2 10 2 10C2 10 5 17 10 17C15 17 18 10 18 10C18 10 15 3 10 3Z" stroke="currentColor" stroke-width="1.5"/>
+                                </svg>
+                            </button>
+                        </div>
+                        <span class="form-error" id="passwordError"></span>
+                    </div>
+
+                    <div class="form-options">
+                        <label class="checkbox-label">
+                            <input type="checkbox" name="remember">
+                            <span>Recordar sesión</span>
+                        </label>
+                        <a href="#" class="link-text">¿Olvidaste tu contraseña?</a>
+                    </div>
+
+                    <button type="submit" class="btn-submit">
+                        Iniciar Sesión
+                    </button>
+
+                    <div class="form-divider">
+                        <span>o</span>
+                    </div>
+
+                    <button type="button" class="btn-register" onclick="window.location.href='registro.html'">
+                        Crear Cuenta Nueva
+                    </button>
+                </form>
+
+                <div class="auth-footer">
+                    <p>¿Necesitas ayuda? <a href="ayuda.html">Contacta soporte</a></p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="scripts/auth.js"></script>
+</body>
+</html>

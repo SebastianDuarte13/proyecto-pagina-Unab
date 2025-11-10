@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mi Portal U - Mis Eventos</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;600;700;800&family=Poppins:wght@500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles/global.css">
+    <link rel="stylesheet" href="styles/mis-eventos.css">
+</head>
+<body>
+    <!-- Header simplificado -->
+    <header class="simple-header">
+        <div class="container">
+            <div class="header-content">
+                <div class="logo-section">
+                    <div class="logo">
+                        <span class="logo-letter">U</span>
+                    </div>
+                    <h1 class="site-title">Mi Portal U</h1>
+                </div>
+                <div class="user-quick">
+                    <span class="user-name-quick" id="user-name-header">Johan Sebastian</span>
+                    <a href="login.html" class="btn-logout">Cerrar Sesión</a>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Navegación -->
+    <nav class="main-nav">
+        <div class="container">
+            <a href="index.html" class="nav-item">Inicio</a>
+            <a href="eventos.html" class="nav-item">Eventos</a>
+            <a href="mis-eventos.html" class="nav-item active">Mis Eventos</a>
+            <a href="perfil.html" class="nav-item">Perfil</a>
+            <a href="ayuda.html" class="nav-item">Ayuda</a>
+            <a href="admin.html" class="nav-item">Administración</a>
+        </div>
+    </nav>
+
+    <main class="container main-content">
+        <div class="page-header">
+            <h2 class="page-title">Mis Eventos Registrados</h2>
+            <p class="page-description">Gestiona tus inscripciones y visualiza tus certificados</p>
+        </div>
+
+        <div class="eventos-tabs">
+            <button class="tab-btn active" onclick="mostrarTab('proximos')">
+                Próximos
+                <span class="badge" id="badgeProximos">0</span>
+            </button>
+            <button class="tab-btn" onclick="mostrarTab('completados')">
+                Completados
+                <span class="badge" id="badgeCompletados">0</span>
+            </button>
+            <button class="tab-btn" onclick="mostrarTab('cancelados')">
+                Cancelados
+                <span class="badge" id="badgeCancelados">0</span>
+            </button>
+        </div>
+
+        <div id="proximosTab" class="eventos-tab active">
+            <div class="tab-controls">
+                <input type="text" id="searchProximos" placeholder="Buscar en próximos eventos..." onkeyup="buscarEnTab('proximos')">
+                <select id="sortProximos" onchange="ordenarEventos('proximos')">
+                    <option value="fecha">Por fecha</option>
+                    <option value="nombre">Por nombre</option>
+                    <option value="hl">Por horas libres</option>
+                </select>
+            </div>
+            <div class="eventos-list" id="proximosEventos">
+                <!-- Eventos próximos -->
+            </div>
+        </div>
+
+        <div id="completadosTab" class="eventos-tab">
+            <div class="tab-controls">
+                <input type="text" id="searchCompletados" placeholder="Buscar en eventos completados..." onkeyup="buscarEnTab('completados')">
+                <select id="sortCompletados" onchange="ordenarEventos('completados')">
+                    <option value="fecha">Por fecha</option>
+                    <option value="nombre">Por nombre</option>
+                    <option value="hl">Por horas libres</option>
+                </select>
+                <button class="btn-secondary" onclick="exportarCertificados()">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
+                        <path d="M21 15V19C21 19.5304 20.7893 20.0391 20.4142 20.4142C20.0391 20.7893 19.5304 21 19 21H5C4.46957 21 3.96086 20.7893 3.58579 20.4142C3.21071 20.0391 3 19.5304 3 19V15" stroke="currentColor" stroke-width="2"/>
+                        <path d="M7 10L12 15L17 10" stroke="currentColor" stroke-width="2"/>
+                        <path d="M12 15V3" stroke="currentColor" stroke-width="2"/>
+                    </svg>
+                    Exportar Todos
+                </button>
+            </div>
+            <div class="eventos-list" id="completadosEventos">
+                <!-- Eventos completados -->
+            </div>
+        </div>
+
+        <div id="canceladosTab" class="eventos-tab">
+            <div class="tab-controls">
+                <input type="text" id="searchCancelados" placeholder="Buscar en eventos cancelados..." onkeyup="buscarEnTab('cancelados')">
+            </div>
+            <div class="eventos-list" id="canceladosEventos">
+                <!-- Eventos cancelados -->
+            </div>
+        </div>
+
+        <div class="empty-state" id="emptyState" style="display: none;">
+            <svg width="120" height="120" viewBox="0 0 24 24" fill="none">
+                <rect x="3" y="4" width="18" height="18" rx="2" stroke="currentColor" stroke-width="2"/>
+                <path d="M16 2V6M8 2V6M3 10H21" stroke="currentColor" stroke-width="2"/>
+            </svg>
+            <h2>No tienes eventos registrados</h2>
+            <p>Explora el calendario de eventos y regístrate para obtener horas libres</p>
+            <a href="eventos.html" class="btn-primary">Ver Eventos Disponibles</a>
+        </div>
+    </main>
+
+    <div id="certificadoModal" class="modal">
+        <div class="modal-content modal-large">
+            <button class="modal-close" onclick="cerrarModalCertificado()">&times;</button>
+            <div id="certificadoContent">
+                <!-- Certificado se genera aquí -->
+            </div>
+        </div>
+    </div>
+
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h4>Mi Portal U</h4>
+                    <p>Plataforma oficial de la Universidad Autónoma de Bucaramanga para la gestión de eventos académicos y horas libres.</p>
+                </div>
+                <div class="footer-section">
+                    <h4>Enlaces Rápidos</h4>
+                    <ul class="footer-links">
+                        <li><a href="https://www.unab.edu.co/" target="_blank">UNAB</a></li>
+                        <li><a href="https://biblioteca.unab.edu.co/" target="_blank">Biblioteca</a></li>
+                        <li><a href="https://www.unab.edu.co/admisiones" target="_blank">Admisiones</a></li>
+                        <li><a href="https://www.unab.edu.co/contacto" target="_blank">Contacto</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h4>Soporte</h4>
+                    <p><strong>Correo:</strong> soporte@unab.edu.co</p>
+                    <p><strong>Teléfono:</strong> +57 (7) 643 6111</p>
+                    <p><strong>Horario:</strong> Lun - Vie, 8:00 AM - 6:00 PM</p>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2025 Universidad Autónoma de Bucaramanga - UNAB. Todos los derechos reservados.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="scripts/auth.js"></script>
+    <script src="scripts/mis-eventos.js"></script>
+</body>
+</html>

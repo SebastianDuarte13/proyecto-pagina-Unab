@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mi Portal U - Dashboard</title>
+    <link rel="stylesheet" href="styles/global.css">
+    <link rel="stylesheet" href="styles/dashboard.css">
+    <link href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;600;700;800&family=Poppins:wght@500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="nav-logo">
+                <svg width="40" height="40" viewBox="0 0 40 40" fill="none">
+                    <rect width="40" height="40" rx="8" fill="#e9a427"/>
+                    <path d="M20 10L28 18V30H24V22H16V30H12V18L20 10Z" fill="white"/>
+                </svg>
+                <span class="nav-title">Mi Portal U</span>
+            </div>
+            <ul class="nav-menu">
+                <li><a href="index.html" class="nav-link active">Dashboard</a></li>
+                <li><a href="eventos.html" class="nav-link">Eventos</a></li>
+                <li><a href="mis-eventos.html" class="nav-link">Mis Eventos</a></li>
+                <li><a href="perfil.html" class="nav-link">Perfil</a></li>
+                <li><a href="ayuda.html" class="nav-link">Ayuda</a></li>
+            </ul>
+            <div class="nav-user">
+                <span class="user-name">Johan Valderrama</span>
+                <button class="btn-logout" onclick="logout()">Cerrar Sesión</button>
+            </div>
+        </div>
+    </nav>
+
+    <main class="main-content">
+        <div class="dashboard-container">
+            <div class="welcome-section">
+                <h1 class="welcome-title">Bienvenido, <span class="text-primary">Johan</span></h1>
+                <p class="welcome-subtitle">Aquí está tu resumen académico y próximos eventos</p>
+            </div>
+
+            <!-- Resumen de Horas Libres -->
+            <div class="hl-summary">
+                <div class="hl-card hl-total">
+                    <div class="hl-icon">
+                        <svg width="48" height="48" viewBox="0 0 48 48" fill="none">
+                            <circle cx="24" cy="24" r="20" stroke="#84d800" stroke-width="3"/>
+                            <path d="M24 12V24L32 28" stroke="#84d800" stroke-width="3" stroke-linecap="round"/>
+                        </svg>
+                    </div>
+                    <div class="hl-info">
+                        <h3 class="hl-number">48</h3>
+                        <p class="hl-label">Horas Acumuladas</p>
+                    </div>
+                </div>
+                <div class="hl-card hl-required">
+                    <div class="hl-icon">
+                        <svg width="48" height="48" viewBox="0 0 48 48" fill="none">
+                            <rect x="8" y="12" width="32" height="28" rx="4" stroke="#e9a427" stroke-width="3"/>
+                            <path d="M16 8V16M32 8V16" stroke="#e9a427" stroke-width="3" stroke-linecap="round"/>
+                            <path d="M24 20L20 24L24 28L28 24L24 20Z" fill="#e9a427"/>
+                        </svg>
+                    </div>
+                    <div class="hl-info">
+                        <h3 class="hl-number">60</h3>
+                        <p class="hl-label">Horas Requeridas</p>
+                    </div>
+                </div>
+                <div class="hl-card hl-pending">
+                    <div class="hl-icon">
+                        <svg width="48" height="48" viewBox="0 0 48 48" fill="none">
+                            <circle cx="24" cy="24" r="20" stroke="#8600dd" stroke-width="3"/>
+                            <path d="M18 24L22 28L30 20" stroke="#8600dd" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+                        </svg>
+                    </div>
+                    <div class="hl-info">
+                        <h3 class="hl-number">12</h3>
+                        <p class="hl-label">Horas Faltantes</p>
+                    </div>
+                </div>
+                <div class="hl-progress-card">
+                    <div class="hl-progress-header">
+                        <span class="hl-progress-label">Progreso General</span>
+                        <span class="hl-progress-percentage">80%</span>
+                    </div>
+                    <div class="progress-bar">
+                        <div class="progress-fill" style="width: 80%"></div>
+                    </div>
+                    <p class="hl-progress-text">¡Vas muy bien! Solo faltan 12 horas</p>
+                </div>
+            </div>
+
+            <!-- Próximos Eventos -->
+            <section class="section-events">
+                <div class="section-header">
+                    <h2 class="section-title">Próximos Eventos</h2>
+                    <a href="eventos.html" class="btn-link">Ver todos →</a>
+                </div>
+                <div class="events-grid">
+                    <div class="event-card">
+                        <div class="event-badge badge-ingeniotic">Ingeniotic 2025</div>
+                        <h3 class="event-title">Conferencia de Inteligencia Artificial</h3>
+                        <p class="event-description">Aprende sobre las últimas tendencias en IA y Machine Learning</p>
+                        <div class="event-meta">
+                            <span class="event-date">
+                                <svg width="16" height="16" viewBox="0 0 16 16" fill="currentColor">
+                                    <rect x="2" y="3" width="12" height="11" rx="2" stroke="currentColor" fill="none"/>
+                                    <path d="M5 1V5M11 1V5" stroke="currentColor" stroke-linecap="round"/>
+                                </svg>
+                                25 Mayo 2025, 2:00 PM
+                            </span>
+                            <span class="event-hours">+4 HL</span>
+                        </div>
+                        <button class="btn-primary" onclick="registerEvent('Ingeniotic 2025')">Inscribirse</button>
+                    </div>
+                    <div class="event-card">
+                        <div class="event-badge badge-fest">UNAB Fest</div>
+                        <h3 class="event-title">Festival Cultural UNAB</h3>
+                        <p class="event-description">Disfruta de música, arte y cultura en el campus</p>
+                        <div class="event-meta">
+                            <span class="event-date">
+                                <svg width="16" height="16" viewBox="0 0 16 16" fill="currentColor">
+                                    <rect x="2" y="3" width="12" height="11" rx="2" stroke="currentColor" fill="none"/>
+                                    <path d="M5 1V5M11 1V5" stroke="currentColor" stroke-linecap="round"/>
+                                </svg>
+                                10 Junio 2025, 10:00 AM
+                            </span>
+                            <span class="event-hours">+3 HL</span>
+                        </div>
+                        <button class="btn-primary" onclick="registerEvent('UNAB Fest')">Inscribirse</button>
+                    </div>
+                    <div class="event-card">
+                        <div class="event-badge badge-ingenieria">Semana de Ingeniería</div>
+                        <h3 class="event-title">Hackathon 2025</h3>
+                        <p class="event-description">Participa en el mayor reto de programación del año</p>
+                        <div class="event-meta">
+                            <span class="event-date">
+                                <svg width="16" height="16" viewBox="0 0 16 16" fill="currentColor">
+                                    <rect x="2" y="3" width="12" height="11" rx="2" stroke="currentColor" fill="none"/>
+                                    <path d="M5 1V5M11 1V5" stroke="currentColor" stroke-linecap="round"/>
+                                </svg>
+                                15 Julio 2025, 3:00 PM
+                            </span>
+                            <span class="event-hours">+6 HL</span>
+                        </div>
+                        <button class="btn-primary" onclick="registerEvent('Hackathon 2025')">Inscribirse</button>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Accesos Rápidos -->
+            <section class="quick-access">
+                <h2 class="section-title">Accesos Rápidos</h2>
+                <div class="quick-grid">
+                    <a href="perfil.html" class="quick-card">
+                        <div class="quick-icon" style="background: #e9a427;">
+                            <svg width="32" height="32" viewBox="0 0 32 32" fill="white">
+                                <circle cx="16" cy="10" r="5"/>
+                                <path d="M8 26C8 21 11 18 16 18C21 18 24 21 24 26H8Z"/>
+                            </svg>
+                        </div>
+                        <h3 class="quick-title">Mi Perfil</h3>
+                        <p class="quick-description">Ver información personal</p>
+                    </a>
+                    <a href="eventos.html" class="quick-card">
+                        <div class="quick-icon" style="background: #84d800;">
+                            <svg width="32" height="32" viewBox="0 0 32 32" fill="white">
+                                <rect x="6" y="8" width="20" height="18" rx="2"/>
+                                <path d="M11 4V12M21 4V12" stroke="white" stroke-width="2"/>
+                            </svg>
+                        </div>
+                        <h3 class="quick-title">Calendario</h3>
+                        <p class="quick-description">Ver todos los eventos</p>
+                    </a>
+                    <a href="perfil.html#documentos" class="quick-card">
+                        <div class="quick-icon" style="background: #8600dd;">
+                            <svg width="32" height="32" viewBox="0 0 32 32" fill="white">
+                                <rect x="8" y="4" width="16" height="24" rx="2"/>
+                                <path d="M12 12H20M12 16H20M12 20H16" stroke="white" stroke-width="2"/>
+                            </svg>
+                        </div>
+                        <h3 class="quick-title">Certificados</h3>
+                        <p class="quick-description">Descargar certificados</p>
+                    </a>
+                    <a href="ayuda.html" class="quick-card">
+                        <div class="quick-icon" style="background: #00aff1;">
+                            <svg width="32" height="32" viewBox="0 0 32 32" fill="white">
+                                <circle cx="16" cy="16" r="12"/>
+                                <path d="M16 12V16M16 20V21" stroke="white" stroke-width="2" stroke-linecap="round"/>
+                            </svg>
+                        </div>
+                        <h3 class="quick-title">Soporte</h3>
+                        <p class="quick-description">Obtener ayuda</p>
+                    </a>
+                </div>
+            </section>
+
+            <!-- Notificaciones -->
+            <section class="notifications-section">
+                <h2 class="section-title">Notificaciones Recientes</h2>
+                <div class="notifications-list">
+                    <div class="notification-item notification-success">
+                        <div class="notification-icon">✓</div>
+                        <div class="notification-content">
+                            <h4 class="notification-title">Inscripción Confirmada</h4>
+                            <p class="notification-text">Te has inscrito exitosamente a "Workshop de React"</p>
+                            <span class="notification-time">Hace 2 horas</span>
+                        </div>
+                    </div>
+                    <div class="notification-item notification-warning">
+                        <div class="notification-icon">!</div>
+                        <div class="notification-content">
+                            <h4 class="notification-title">Próximo Evento</h4>
+                            <p class="notification-text">Recuerda: "Conferencia IA" es mañana a las 2:00 PM</p>
+                            <span class="notification-time">Hace 5 horas</span>
+                        </div>
+                    </div>
+                    <div class="notification-item notification-info">
+                        <div class="notification-icon">i</div>
+                        <div class="notification-content">
+                            <h4 class="notification-title">Nuevas Horas Libres</h4>
+                            <p class="notification-text">Se han agregado 4 HL por tu participación en Ingeniotic</p>
+                            <span class="notification-time">Hace 1 día</span>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </div>
+    </main>
+
+    <footer class="footer">
+        <div class="footer-container">
+            <p>&copy; 2025 Universidad Autónoma de Bucaramanga - UNAB. Todos los derechos reservados.</p>
+            <div class="footer-links">
+                <a href="#">Términos y Condiciones</a>
+                <a href="#">Política de Privacidad</a>
+                <a href="ayuda.html">Soporte</a>
+            </div>
+        </div>
+    </footer>
+
+    <script src="scripts/main.js"></script>
+    <script src="scripts/dashboard.js"></script>
+</body>
+</html>

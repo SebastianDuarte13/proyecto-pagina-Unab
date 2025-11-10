@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mi Portal U - Registro</title>
+    <link rel="stylesheet" href="styles/global.css">
+    <link rel="stylesheet" href="styles/auth.css">
+    <link href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;600;700;800&family=Poppins:wght@500;600;700&display=swap" rel="stylesheet">
+</head>
+<body class="auth-body">
+    <div class="auth-container">
+        <div class="auth-left">
+            <div class="auth-branding">
+                <svg width="80" height="80" viewBox="0 0 80 80" fill="none">
+                    <rect width="80" height="80" rx="16" fill="#e9a427"/>
+                    <path d="M40 20L56 36V60H48V44H32V60H24V36L40 20Z" fill="white"/>
+                </svg>
+                <h1 class="auth-brand-title">Mi Portal U</h1>
+                <p class="auth-brand-subtitle">Universidad Autónoma de Bucaramanga</p>
+            </div>
+            <div class="auth-hero">
+                <h2 class="auth-hero-title">Únete a la Comunidad UNAB</h2>
+                <p class="auth-hero-description">Crea tu cuenta y comienza a gestionar tus horas libres, inscríbete a eventos y accede a todos los servicios estudiantiles.</p>
+            </div>
+        </div>
+
+        <div class="auth-right">
+            <div class="auth-form-container">
+                <div class="auth-form-header">
+                    <h2 class="auth-form-title">Crear Cuenta</h2>
+                    <p class="auth-form-subtitle">Completa el formulario para registrarte</p>
+                </div>
+
+                <form id="registerForm" class="auth-form" onsubmit="handleRegister(event)">
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="firstName" class="form-label">Nombre</label>
+                            <input 
+                                type="text" 
+                                id="firstName" 
+                                name="firstName" 
+                                class="form-input"
+                                placeholder="Johan"
+                                required
+                            >
+                        </div>
+                        <div class="form-group">
+                            <label for="lastName" class="form-label">Apellido</label>
+                            <input 
+                                type="text" 
+                                id="lastName" 
+                                name="lastName" 
+                                class="form-input"
+                                placeholder="Valderrama"
+                                required
+                            >
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="studentId" class="form-label">Código Estudiantil</label>
+                        <input 
+                            type="text" 
+                            id="studentId" 
+                            name="studentId" 
+                            class="form-input"
+                            placeholder="U00123456"
+                            pattern="U\d{8}"
+                            required
+                        >
+                        <span class="form-helper">Formato: U seguido de 8 dígitos</span>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="email" class="form-label">Correo Institucional</label>
+                        <input 
+                            type="email" 
+                            id="email" 
+                            name="email" 
+                            class="form-input"
+                            placeholder="ejemplo@unab.edu.co"
+                            pattern=".*@unab\.edu\.co$"
+                            required
+                        >
+                        <span class="form-helper">Debe ser un correo @unab.edu.co</span>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="faculty" class="form-label">Facultad</label>
+                        <select id="faculty" name="faculty" class="form-select" required>
+                            <option value="">Selecciona tu facultad</option>
+                            <option value="ingenieria">Facultad de Ingeniería</option>
+                            <option value="salud">Facultad de Ciencias de la Salud</option>
+                            <option value="economicas">Facultad de Ciencias Económicas</option>
+                            <option value="juridicas">Facultad de Ciencias Jurídicas y Políticas</option>
+                            <option value="sociales">Facultad de Ciencias Sociales, Humanidades y Artes</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="program" class="form-label">Programa Académico</label>
+                        <input 
+                            type="text" 
+                            id="program" 
+                            name="program" 
+                            class="form-input"
+                            placeholder="Ej: Ingeniería de Sistemas"
+                            required
+                        >
+                    </div>
+
+                    <div class="form-group">
+                        <label for="password" class="form-label">Contraseña</label>
+                        <input 
+                            type="password" 
+                            id="password" 
+                            name="password" 
+                            class="form-input"
+                            placeholder="••••••••"
+                            minlength="8"
+                            required
+                        >
+                        <span class="form-helper">Mínimo 8 caracteres</span>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="confirmPassword" class="form-label">Confirmar Contraseña</label>
+                        <input 
+                            type="password" 
+                            id="confirmPassword" 
+                            name="confirmPassword" 
+                            class="form-input"
+                            placeholder="••••••••"
+                            required
+                        >
+                    </div>
+
+                    <div class="form-group">
+                        <label class="checkbox-label">
+                            <input type="checkbox" name="terms" required>
+                            <span>Acepto los <a href="#">Términos y Condiciones</a> y la <a href="#">Política de Privacidad</a></span>
+                        </label>
+                    </div>
+
+                    <button type="submit" class="btn-submit">
+                        Crear Cuenta
+                    </button>
+
+                    <div class="form-divider">
+                        <span>o</span>
+                    </div>
+
+                    <button type="button" class="btn-register" onclick="window.location.href='login.html'">
+                        Ya tengo cuenta
+                    </button>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <script src="scripts/auth.js"></script>
+</body>
+</html>

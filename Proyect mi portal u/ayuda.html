@@ -1,0 +1,414 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mi Portal U - Centro de Ayuda</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;600;700;800&family=Poppins:wght@500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles/global.css">
+    <link rel="stylesheet" href="styles/ayuda.css">
+</head>
+<body>
+    <!-- Header simplificado -->
+    <header class="simple-header">
+        <div class="container">
+            <div class="header-content">
+                <div class="logo-section">
+                    <div class="logo">
+                        <span class="logo-letter">U</span>
+                    </div>
+                    <h1 class="site-title">Mi Portal U</h1>
+                </div>
+                <div class="user-quick">
+                    <span class="user-name-quick" id="user-name-header">Johan Sebastian</span>
+                    <a href="login.html" class="btn-logout">Cerrar Sesión</a>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Navegación -->
+    <nav class="main-nav">
+        <div class="container">
+            <a href="index.html" class="nav-item">Inicio</a>
+            <a href="eventos.html" class="nav-item">Eventos</a>
+            <a href="mis-eventos.html" class="nav-item">Mis Eventos</a>
+            <a href="perfil.html" class="nav-item">Perfil</a>
+            <a href="ayuda.html" class="nav-item active">Ayuda</a>
+            <a href="admin.html" class="nav-item">Administración</a>
+        </div>
+    </nav>
+
+    <main class="container main-content">
+        <div class="page-header">
+            <h2 class="page-title">Centro de Ayuda</h2>
+            <p class="page-description">Encuentra respuestas a tus preguntas frecuentes</p>
+        </div>
+
+        <div class="ayuda-container">
+
+        <div class="ayuda-search">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+                <circle cx="11" cy="11" r="8" stroke="currentColor" stroke-width="2"/>
+                <path d="M21 21L16.65 16.65" stroke="currentColor" stroke-width="2"/>
+            </svg>
+            <input type="text" id="faqSearch" placeholder="¿Qué necesitas saber?" onkeyup="buscarFAQ()">
+        </div>
+
+        <div class="ayuda-content">
+            <aside class="ayuda-sidebar">
+                <h3>Categorías</h3>
+                <ul class="categoria-menu">
+                    <li><a href="#" onclick="filtrarCategoria('todas')" class="active">Todas</a></li>
+                    <li><a href="#" onclick="filtrarCategoria('horasLibres')">Horas Libres</a></li>
+                    <li><a href="#" onclick="filtrarCategoria('eventos')">Eventos</a></li>
+                    <li><a href="#" onclick="filtrarCategoria('inscripciones')">Inscripciones</a></li>
+                    <li><a href="#" onclick="filtrarCategoria('certificados')">Certificados</a></li>
+                    <li><a href="#" onclick="filtrarCategoria('cuenta')">Mi Cuenta</a></li>
+                    <li><a href="#" onclick="filtrarCategoria('tecnico')">Soporte Técnico</a></li>
+                </ul>
+
+                <div class="contact-card">
+                    <h4>¿No encuentras lo que buscas?</h4>
+                    <p>Contáctanos directamente</p>
+                    <button class="btn-primary btn-full" onclick="abrirChat()">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
+                            <path d="M21 15C21 15.5304 20.7893 16.0391 20.4142 16.4142C20.0391 16.7893 19.5304 17 19 17H7L3 21V5C3 4.46957 3.21071 3.96086 3.58579 3.58579C3.96086 3.21071 4.46957 3 5 3H19C19.5304 3 20.0391 3.21071 20.4142 3.58579C20.7893 3.96086 21 4.46957 21 5V15Z" stroke="currentColor" stroke-width="2"/>
+                        </svg>
+                        Iniciar Chat
+                    </button>
+                </div>
+            </aside>
+
+            <div class="ayuda-main">
+                <section class="faq-section">
+                    <h2>Preguntas Frecuentes</h2>
+                    <div class="faq-list" id="faqList">
+                        <!-- Horas Libres -->
+                        <div class="faq-item" data-categoria="horasLibres">
+                            <button class="faq-question" onclick="toggleFAQ(this)">
+                                <span>¿Qué son las horas libres (HL)?</span>
+                                <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
+                                    <path d="M6 9L12 15L18 9" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                                </svg>
+                            </button>
+                            <div class="faq-answer">
+                                <p>Las horas libres (HL) son un requisito académico de la UNAB. Los estudiantes deben acumular un mínimo de 20 horas libres por semestre participando en eventos culturales, deportivos, académicos y sociales organizados por la universidad.</p>
+                            </div>
+                        </div>
+
+                        <div class="faq-item" data-categoria="horasLibres">
+                            <button class="faq-question" onclick="toggleFAQ(this)">
+                                <span>¿Cuántas horas libres necesito por semestre?</span>
+                                <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
+                                    <path d="M6 9L12 15L18 9" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                                </svg>
+                            </button>
+                            <div class="faq-answer">
+                                <p>Cada estudiante debe completar un mínimo de 20 horas libres por semestre académico. Este es un requisito obligatorio para la graduación.</p>
+                            </div>
+                        </div>
+
+                        <div class="faq-item" data-categoria="horasLibres">
+                            <button class="faq-question" onclick="toggleFAQ(this)">
+                                <span>¿Cómo se registran mis horas libres?</span>
+                                <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
+                                    <path d="M6 9L12 15L18 9" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                                </svg>
+                            </button>
+                            <div class="faq-answer">
+                                <p>Las horas libres se registran automáticamente cuando te inscribes y asistes a un evento. Después del evento, los organizadores confirman la asistencia y las HL se acreditan en tu perfil. Puedes ver tu progreso en el dashboard principal.</p>
+                            </div>
+                        </div>
+
+                        <!-- Eventos -->
+                        <div class="faq-item" data-categoria="eventos">
+                            <button class="faq-question" onclick="toggleFAQ(this)">
+                                <span>¿Cómo me inscribo en un evento?</span>
+                                <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
+                                    <path d="M6 9L12 15L18 9" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                                </svg>
+                            </button>
+                            <div class="faq-answer">
+                                <p>Para inscribirte en un evento:
+                                    <ol>
+                                        <li>Ve a la sección "Eventos" en el menú</li>
+                                        <li>Busca o filtra el evento de tu interés</li>
+                                        <li>Haz clic en el evento para ver los detalles</li>
+                                        <li>Presiona el botón "Inscribirse"</li>
+                                        <li>Confirma tu inscripción</li>
+                                        <li>Recibirás una notificación de confirmación</li>
+                                    </ol>
+                                </p>
+                            </div>
+                        </div>
+
+                        <div class="faq-item" data-categoria="eventos">
+                            <button class="faq-question" onclick="toggleFAQ(this)">
+                                <span>¿Puedo cancelar mi inscripción a un evento?</span>
+                                <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
+                                    <path d="M6 9L12 15L18 9" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                                </svg>
+                            </button>
+                            <div class="faq-answer">
+                                <p>Sí, puedes cancelar tu inscripción hasta 24 horas antes del evento. Ve a "Mis Eventos", encuentra el evento y haz clic en "Cancelar inscripción". Ten en cuenta que cancelaciones frecuentes pueden afectar futuras inscripciones.</p>
+                            </div>
+                        </div>
+
+                        <div class="faq-item" data-categoria="eventos">
+                            <button class="faq-question" onclick="toggleFAQ(this)">
+                                <span>¿Qué tipos de eventos otorgan horas libres?</span>
+                                <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
+                                    <path d="M6 9L12 15L18 9" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                                </svg>
+                            </button>
+                            <div class="faq-answer">
+                                <p>Otorgan horas libres los siguientes eventos:
+                                    <ul>
+                                        <li>Ingeniotic (conferencias y talleres tecnológicos)</li>
+                                        <li>UNAB Fest (festival cultural)</li>
+                                        <li>Semana de Ingeniería</li>
+                                        <li>Ulibro (feria del libro)</li>
+                                        <li>Eventos deportivos institucionales</li>
+                                        <li>Conferencias académicas</li>
+                                        <li>Voluntariados aprobados</li>
+                                    </ul>
+                                </p>
+                            </div>
+                        </div>
+
+                        <!-- Certificados -->
+                        <div class="faq-item" data-categoria="certificados">
+                            <button class="faq-question" onclick="toggleFAQ(this)">
+                                <span>¿Cómo obtengo mi certificado de participación?</span>
+                                <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
+                                    <path d="M6 9L12 15L18 9" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                                </svg>
+                            </button>
+                            <div class="faq-answer">
+                                <p>Los certificados están disponibles automáticamente después de que se confirme tu asistencia al evento. Ve a "Mis Eventos" > "Completados" y haz clic en "Descargar Certificado" en el evento correspondiente.</p>
+                            </div>
+                        </div>
+
+                        <div class="faq-item" data-categoria="certificados">
+                            <button class="faq-question" onclick="toggleFAQ(this)">
+                                <span>¿Los certificados son válidos oficialmente?</span>
+                                <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
+                                    <path d="M6 9L12 15L18 9" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                                </svg>
+                            </button>
+                            <div class="faq-answer">
+                                <p>Sí, todos los certificados generados por el Portal UNAB son oficiales y están validados por la universidad. Incluyen un código QR único para verificación.</p>
+                            </div>
+                        </div>
+
+                        <!-- Cuenta -->
+                        <div class="faq-item" data-categoria="cuenta">
+                            <button class="faq-question" onclick="toggleFAQ(this)">
+                                <span>¿Cómo actualizo mi información personal?</span>
+                                <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
+                                    <path d="M6 9L12 15L18 9" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                                </svg>
+                            </button>
+                            <div class="faq-answer">
+                                <p>Ve a tu "Perfil" en el menú superior, luego haz clic en "Información Personal". Allí podrás editar tu nombre, correo, teléfono y otros datos. No olvides guardar los cambios.</p>
+                            </div>
+                        </div>
+
+                        <div class="faq-item" data-categoria="cuenta">
+                            <button class="faq-question" onclick="toggleFAQ(this)">
+                                <span>Olvidé mi contraseña, ¿qué hago?</span>
+                                <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
+                                    <path d="M6 9L12 15L18 9" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                                </svg>
+                            </button>
+                            <div class="faq-answer">
+                                <p>En la página de inicio de sesión, haz clic en "¿Olvidaste tu contraseña?". Ingresa tu correo institucional y recibirás instrucciones para restablecer tu contraseña.</p>
+                            </div>
+                        </div>
+
+                        <!-- Técnico -->
+                        <div class="faq-item" data-categoria="tecnico">
+                            <button class="faq-question" onclick="toggleFAQ(this)">
+                                <span>El portal no carga correctamente, ¿qué hago?</span>
+                                <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
+                                    <path d="M6 9L12 15L18 9" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                                </svg>
+                            </button>
+                            <div class="faq-answer">
+                                <p>Intenta lo siguiente:
+                                    <ol>
+                                        <li>Refresca la página (Ctrl + F5)</li>
+                                        <li>Borra el caché del navegador</li>
+                                        <li>Intenta con otro navegador (Chrome, Firefox, Edge)</li>
+                                        <li>Verifica tu conexión a internet</li>
+                                        <li>Si el problema persiste, contacta soporte</li>
+                                    </ol>
+                                </p>
+                            </div>
+                        </div>
+
+                        <div class="faq-item" data-categoria="tecnico">
+                            <button class="faq-question" onclick="toggleFAQ(this)">
+                                <span>¿En qué navegadores funciona el portal?</span>
+                                <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
+                                    <path d="M6 9L12 15L18 9" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                                </svg>
+                            </button>
+                            <div class="faq-answer">
+                                <p>El Portal UNAB es compatible con las últimas versiones de:
+                                    <ul>
+                                        <li>Google Chrome (recomendado)</li>
+                                        <li>Mozilla Firefox</li>
+                                        <li>Microsoft Edge</li>
+                                        <li>Safari (macOS/iOS)</li>
+                                    </ul>
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <section class="contact-section">
+                    <h2>Contacto</h2>
+                    <div class="contact-methods">
+                        <div class="contact-card">
+                            <div class="contact-icon">
+                                <svg width="32" height="32" viewBox="0 0 24 24" fill="none">
+                                    <path d="M3 8L10.89 13.26C11.2187 13.4793 11.6049 13.5963 12 13.5963C12.3951 13.5963 12.7813 13.4793 13.11 13.26L21 8M5 19H19C19.5304 19 20.0391 18.7893 20.4142 18.4142C20.7893 18.0391 21 17.5304 21 17V7C21 6.46957 20.7893 5.96086 20.4142 5.58579C20.0391 5.21071 19.5304 5 19 5H5C4.46957 5 3.96086 5.21071 3.58579 5.58579C3.21071 5.96086 3 6.46957 3 7V17C3 17.5304 3.21071 18.0391 3.58579 18.4142C3.96086 18.7893 4.46957 19 5 19Z" stroke="currentColor" stroke-width="2"/>
+                                </svg>
+                            </div>
+                            <h3>Correo Electrónico</h3>
+                            <p>soporte@unab.edu.co</p>
+                            <a href="mailto:soporte@unab.edu.co" class="btn-secondary">Enviar Email</a>
+                        </div>
+
+                        <div class="contact-card">
+                            <div class="contact-icon">
+                                <svg width="32" height="32" viewBox="0 0 24 24" fill="none">
+                                    <path d="M22 16.92V19.92C22.0011 20.1985 21.9441 20.4742 21.8325 20.7293C21.7209 20.9845 21.5573 21.2136 21.3521 21.4019C21.1468 21.5901 20.9046 21.7335 20.6407 21.8227C20.3769 21.9119 20.0974 21.9451 19.82 21.92C16.7428 21.5856 13.7869 20.5341 11.19 18.85C8.77382 17.3147 6.72533 15.2662 5.18999 12.85C3.49997 10.2412 2.44824 7.27097 2.11999 4.18C2.095 3.90347 2.12787 3.62476 2.21649 3.36162C2.30512 3.09849 2.44756 2.85669 2.63476 2.65162C2.82196 2.44655 3.0498 2.28271 3.30379 2.17052C3.55777 2.05833 3.83233 2.00026 4.10999 2H7.10999C7.5953 1.99522 8.06579 2.16708 8.43376 2.48353C8.80173 2.79999 9.04207 3.23945 9.10999 3.72C9.23662 4.68007 9.47144 5.62273 9.80999 6.53C9.94454 6.88792 9.97366 7.27691 9.89384 7.65088C9.81403 8.02485 9.62886 8.36811 9.35999 8.64L8.08999 9.91C9.51355 12.4135 11.5864 14.4864 14.09 15.91L15.36 14.64C15.6319 14.3711 15.9751 14.186 16.3491 14.1062C16.7231 14.0263 17.1121 14.0555 17.47 14.19C18.3773 14.5286 19.3199 14.7634 20.28 14.89C20.7658 14.9585 21.2094 15.2032 21.5265 15.5775C21.8437 15.9518 22.0122 16.4296 22 16.92Z" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                                </svg>
+                            </div>
+                            <h3>Teléfono</h3>
+                            <p>+57 (7) 643 6111</p>
+                            <a href="tel:+5776436111" class="btn-secondary">Llamar</a>
+                        </div>
+
+                        <div class="contact-card">
+                            <div class="contact-icon">
+                                <svg width="32" height="32" viewBox="0 0 24 24" fill="none">
+                                    <path d="M21 15C21 15.5304 20.7893 16.0391 20.4142 16.4142C20.0391 16.7893 19.5304 17 19 17H7L3 21V5C3 4.46957 3.21071 3.96086 3.58579 3.58579C3.96086 3.21071 4.46957 3 5 3H19C19.5304 3 20.0391 3.21071 20.4142 3.58579C20.7893 3.96086 21 4.46957 21 5V15Z" stroke="currentColor" stroke-width="2"/>
+                                </svg>
+                            </div>
+                            <h3>Chat en Vivo</h3>
+                            <p>Lun - Vie: 8:00 AM - 6:00 PM</p>
+                            <button class="btn-secondary" onclick="abrirChat()">Iniciar Chat</button>
+                        </div>
+                    </div>
+                </section>
+
+                <section class="resources-section">
+                    <h2>Recursos Útiles</h2>
+                    <div class="resources-grid">
+                        <a href="#" class="resource-card">
+                            <svg width="48" height="48" viewBox="0 0 24 24" fill="none">
+                                <path d="M4 19.5C4 18.837 4.26339 18.2011 4.73223 17.7322C5.20107 17.2634 5.83696 17 6.5 17H20" stroke="currentColor" stroke-width="2"/>
+                                <path d="M6.5 2H20V22H6.5C5.83696 22 5.20107 21.7366 4.73223 21.2678C4.26339 20.7989 4 20.163 4 19.5V4.5C4 3.83696 4.26339 3.20107 4.73223 2.73223C5.20107 2.26339 5.83696 2 6.5 2V2Z" stroke="currentColor" stroke-width="2"/>
+                            </svg>
+                            <h3>Manual de Usuario</h3>
+                            <p>Guía completa del portal</p>
+                        </a>
+
+                        <a href="#" class="resource-card">
+                            <svg width="48" height="48" viewBox="0 0 24 24" fill="none">
+                                <circle cx="12" cy="12" r="10" stroke="currentColor" stroke-width="2"/>
+                                <path d="M12 16V12" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                                <circle cx="12" cy="8" r="0.5" fill="currentColor" stroke="currentColor"/>
+                            </svg>
+                            <h3>Tutoriales</h3>
+                            <p>Videos explicativos paso a paso</p>
+                        </a>
+
+                        <a href="#" class="resource-card">
+                            <svg width="48" height="48" viewBox="0 0 24 24" fill="none">
+                                <path d="M13 2H6C5.46957 2 4.96086 2.21071 4.58579 2.58579C4.21071 2.96086 4 3.46957 4 4V20C4 20.5304 4.21071 21.0391 4.58579 21.4142C4.96086 21.7893 5.46957 22 6 22H18C18.5304 22 19.0391 21.7893 19.4142 21.4142C19.7893 21.0391 20 20.5304 20 20V9L13 2Z" stroke="currentColor" stroke-width="2"/>
+                                <path d="M13 2V9H20" stroke="currentColor" stroke-width="2"/>
+                            </svg>
+                            <h3>Documentación</h3>
+                            <p>Normativa y reglamentos</p>
+                        </a>
+
+                        <a href="#" class="resource-card">
+                            <svg width="48" height="48" viewBox="0 0 24 24" fill="none">
+                                <rect x="2" y="3" width="20" height="14" rx="2" stroke="currentColor" stroke-width="2"/>
+                                <path d="M8 21H16" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                                <path d="M12 17V21" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                                <path d="M2 8L22 8" stroke="currentColor" stroke-width="2"/>
+                            </svg>
+                            <h3>Webinars</h3>
+                            <p>Sesiones en vivo programadas</p>
+                        </a>
+                    </div>
+                </section>
+            </div>
+        </div>
+    </div>
+
+    <div id="chatWidget" class="chat-widget">
+        <div class="chat-header">
+            <h3>Soporte en Línea</h3>
+            <button onclick="cerrarChat()">&times;</button>
+        </div>
+        <div class="chat-messages" id="chatMessages">
+            <div class="chat-message bot-message">
+                <p>¡Hola! Soy el asistente virtual de UNAB. ¿En qué puedo ayudarte hoy?</p>
+            </div>
+        </div>
+        <div class="chat-input">
+            <input type="text" id="chatInput" placeholder="Escribe tu mensaje..." onkeypress="handleChatKeyPress(event)">
+            <button onclick="enviarMensajeChat()">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
+                    <path d="M22 2L11 13" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                    <path d="M22 2L15 22L11 13L2 9L22 2Z" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                </svg>
+            </button>
+        </div>
+    </div>
+
+    </main>
+
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h4>Mi Portal U</h4>
+                    <p>Plataforma oficial de la Universidad Autónoma de Bucaramanga para la gestión de eventos académicos y horas libres.</p>
+                </div>
+                <div class="footer-section">
+                    <h4>Enlaces Rápidos</h4>
+                    <ul class="footer-links">
+                        <li><a href="https://www.unab.edu.co/" target="_blank">UNAB</a></li>
+                        <li><a href="https://biblioteca.unab.edu.co/" target="_blank">Biblioteca</a></li>
+                        <li><a href="https://www.unab.edu.co/admisiones" target="_blank">Admisiones</a></li>
+                        <li><a href="https://www.unab.edu.co/contacto" target="_blank">Contacto</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h4>Soporte</h4>
+                    <p><strong>Correo:</strong> soporte@unab.edu.co</p>
+                    <p><strong>Teléfono:</strong> +57 (7) 643 6111</p>
+                    <p><strong>Horario:</strong> Lun - Vie, 8:00 AM - 6:00 PM</p>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2025 Universidad Autónoma de Bucaramanga - UNAB. Todos los derechos reservados.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="scripts/auth.js"></script>
+    <script src="scripts/ayuda.js"></script>
+</body>
+</html>

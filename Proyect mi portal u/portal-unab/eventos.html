@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Portal UNAB - Eventos</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;600;700;800&family=Poppins:wght@500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/global.css">
+    <link rel="stylesheet" href="css/eventos.css">
+</head>
+<body>
+    <!-- Header simplificado para páginas internas -->
+    <header class="simple-header">
+        <div class="container">
+            <div class="header-content">
+                <div class="logo-section">
+                    <div class="logo">
+                        <span class="logo-letter">U</span>
+                    </div>
+                    <h1 class="site-title">Portal UNAB</h1>
+                </div>
+                <div class="user-quick">
+                    <span class="user-name-quick" id="user-name-header">Johan Sebastian</span>
+                    <a href="login.html" class="btn-logout">Cerrar Sesión</a>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Navegación -->
+    <nav class="main-nav">
+        <div class="container">
+            <a href="index.html" class="nav-item">Inicio</a>
+            <a href="eventos.html" class="nav-item active">Eventos</a>
+            <a href="mis-eventos.html" class="nav-item">Mis Eventos</a>
+            <a href="perfil.html" class="nav-item">Perfil</a>
+            <a href="ayuda.html" class="nav-item">Ayuda</a>
+            <a href="admin.html" class="nav-item">Administración</a>
+        </div>
+    </nav>
+
+    <main class="container main-content">
+        <div class="page-header">
+            <h2 class="page-title">Calendario de Eventos</h2>
+            <p class="page-description">Descubre y participa en eventos que te otorgan horas libres</p>
+        </div>
+
+        <!-- Buscador y Filtros -->
+        <section class="search-section">
+            <div class="search-bar">
+                <svg width="20" height="20" viewBox="0 0 20 20" fill="none" class="search-icon">
+                    <path d="M9 2C5.13 2 2 5.13 2 9C2 12.87 5.13 16 9 16C10.57 16 12.03 15.43 13.19 14.47L17.36 18.64L18.78 17.22L14.61 13.05C15.57 11.89 16.14 10.43 16.14 8.86C16.14 5.13 13.01 2 9.14 2H9ZM9 4C11.92 4 14.14 6.22 14.14 9.14C14.14 12.06 11.92 14.28 9 14.28C6.08 14.28 3.86 12.06 3.86 9.14C3.86 6.22 6.08 4 9 4Z" fill="currentColor"/>
+                </svg>
+                <input 
+                    type="text" 
+                    id="search-eventos" 
+                    class="search-input" 
+                    placeholder="Buscar eventos por nombre, categoría o fecha..."
+                >
+            </div>
+
+            <div class="filters">
+                <select id="filter-categoria" class="filter-select">
+                    <option value="">Todas las categorías</option>
+                    <option value="cultural">Cultural</option>
+                    <option value="academico">Académico</option>
+                    <option value="deportivo">Deportivo</option>
+                    <option value="social">Social</option>
+                </select>
+
+                <select id="filter-hl" class="filter-select">
+                    <option value="">Todas las HL</option>
+                    <option value="1">1 HL</option>
+                    <option value="2">2 HL</option>
+                    <option value="3">3 HL</option>
+                    <option value="4">4+ HL</option>
+                </select>
+
+                <select id="filter-mes" class="filter-select">
+                    <option value="">Todos los meses</option>
+                    <option value="0">Enero</option>
+                    <option value="1">Febrero</option>
+                    <option value="2">Marzo</option>
+                    <option value="3">Abril</option>
+                    <option value="4">Mayo</option>
+                    <option value="5">Junio</option>
+                    <option value="6">Julio</option>
+                    <option value="7">Agosto</option>
+                    <option value="8">Septiembre</option>
+                    <option value="9">Octubre</option>
+                    <option value="10">Noviembre</option>
+                    <option value="11">Diciembre</option>
+                </select>
+
+                <button id="btn-clear-filters" class="btn-clear-filters">Limpiar filtros</button>
+            </div>
+        </section>
+
+        <!-- Grid de Eventos -->
+        <section class="eventos-grid-section">
+            <div id="eventos-grid" class="eventos-grid">
+                <!-- Eventos se cargan dinámicamente -->
+            </div>
+            <div id="no-results" class="no-results" style="display: none;">
+                <svg width="64" height="64" viewBox="0 0 64 64" fill="none">
+                    <path d="M32 8C18.75 8 8 18.75 8 32C8 45.25 18.75 56 32 56C45.25 56 56 45.25 56 32C56 18.75 45.25 8 32 8ZM32 12C43.05 12 52 20.95 52 32C52 43.05 43.05 52 32 52C20.95 52 12 43.05 12 32C12 20.95 20.95 12 32 12Z" fill="#ccc"/>
+                    <path d="M28 24L24 28L28 32L24 36L28 40L32 36L36 40L40 36L36 32L40 28L36 24L32 28L28 24Z" fill="#ccc"/>
+                </svg>
+                <h3>No se encontraron eventos</h3>
+                <p>Intenta ajustar los filtros de búsqueda</p>
+            </div>
+        </section>
+
+        <!-- Modal de Detalle del Evento -->
+        <div id="modal-evento" class="modal" style="display: none;">
+            <div class="modal-overlay" id="modal-overlay"></div>
+            <div class="modal-content">
+                <button class="modal-close" id="modal-close">&times;</button>
+                <div id="modal-body">
+                    <!-- Contenido del evento se carga dinámicamente -->
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <footer class="main-footer">
+        <div class="container">
+            <p>&copy; 2025 Universidad Autónoma de Bucaramanga - UNAB</p>
+        </div>
+    </footer>
+
+    <script src="js/main.js"></script>
+    <script src="js/eventos.js"></script>
+</body>
+</html>

@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mi Portal U - Registro</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;600;700;800&family=Poppins:wght@500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/global.css">
+    <link rel="stylesheet" href="css/auth.css">
+</head>
+<body class="auth-page">
+    <div class="auth-container">
+        <div class="auth-card auth-card-wide">
+            <div class="auth-header">
+                <div class="logo-large">
+                    <span class="logo-letter">U</span>
+                </div>
+                <h1 class="auth-title">Crear Cuenta</h1>
+                <p class="auth-subtitle">Únete a Mi Portal U - UNAB</p>
+            </div>
+
+            <form id="registro-form" class="auth-form">
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="nombres" class="form-label">Nombres</label>
+                        <input 
+                            type="text" 
+                            id="nombres" 
+                            name="nombres" 
+                            class="form-input" 
+                            placeholder="Tus nombres"
+                            required
+                        >
+                    </div>
+
+                    <div class="form-group">
+                        <label for="apellidos" class="form-label">Apellidos</label>
+                        <input 
+                            type="text" 
+                            id="apellidos" 
+                            name="apellidos" 
+                            class="form-input" 
+                            placeholder="Tus apellidos"
+                            required
+                        >
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="codigo" class="form-label">Código Estudiantil</label>
+                    <input 
+                        type="text" 
+                        id="codigo" 
+                        name="codigo" 
+                        class="form-input" 
+                        placeholder="U00123456"
+                        required
+                    >
+                </div>
+
+                <div class="form-group">
+                    <label for="email-registro" class="form-label">Correo Institucional</label>
+                    <input 
+                        type="email" 
+                        id="email-registro" 
+                        name="email" 
+                        class="form-input" 
+                        placeholder="codigo@unab.edu.co"
+                        required
+                    >
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="facultad" class="form-label">Facultad</label>
+                        <select id="facultad" name="facultad" class="form-input" required>
+                            <option value="">Selecciona tu facultad</option>
+                            <option value="ingenieria">Facultad de Ingeniería</option>
+                            <option value="ciencias-salud">Facultad de Ciencias de la Salud</option>
+                            <option value="ciencias-sociales">Facultad de Ciencias Sociales, Humanidades y Artes</option>
+                            <option value="ciencias-juridicas">Facultad de Ciencias Jurídicas y Políticas</option>
+                            <option value="ciencias-economicas">Facultad de Ciencias Económicas, Administrativas y Contables</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="programa" class="form-label">Programa</label>
+                        <select id="programa" name="programa" class="form-input" required>
+                            <option value="">Selecciona tu programa</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="password-registro" class="form-label">Contraseña</label>
+                        <input 
+                            type="password" 
+                            id="password-registro" 
+                            name="password" 
+                            class="form-input" 
+                            placeholder="Mínimo 8 caracteres"
+                            required
+                        >
+                    </div>
+
+                    <div class="form-group">
+                        <label for="password-confirm" class="form-label">Confirmar Contraseña</label>
+                        <input 
+                            type="password" 
+                            id="password-confirm" 
+                            name="password-confirm" 
+                            class="form-input" 
+                            placeholder="Repite tu contraseña"
+                            required
+                        >
+                    </div>
+                </div>
+
+                <label class="checkbox-label">
+                    <input type="checkbox" name="terms" required>
+                    <span>Acepto los <a href="#" class="link-inline">términos y condiciones</a></span>
+                </label>
+
+                <button type="submit" class="btn btn-primary btn-block">
+                    Crear Cuenta
+                </button>
+
+                <div class="form-footer">
+                    <p>¿Ya tienes cuenta? <a href="login.html" class="link-inline">Inicia sesión aquí</a></p>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script src="js/main.js"></script>
+    <script src="js/auth.js"></script>
+</body>
+</html>

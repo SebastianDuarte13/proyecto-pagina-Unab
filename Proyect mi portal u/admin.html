@@ -1,0 +1,428 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mi Portal U - Panel Administrativo</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;600;700;800&family=Poppins:wght@500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles/global.css">
+    <link rel="stylesheet" href="styles/admin.css">
+</head>
+<body>
+    <!-- Header simplificado -->
+    <header class="simple-header">
+        <div class="container">
+            <div class="header-content">
+                <div class="logo-section">
+                    <div class="logo">
+                        <span class="logo-letter">U</span>
+                    </div>
+                    <h1 class="site-title">Mi Portal U - Admin</h1>
+                </div>
+                <div class="user-quick">
+                    <span class="user-name-quick" id="user-name-header">Administrador</span>
+                    <a href="login.html" class="btn-logout">Cerrar Sesión</a>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Navegación -->
+    <nav class="main-nav">
+        <div class="container">
+            <a href="index.html" class="nav-item">Inicio</a>
+            <a href="eventos.html" class="nav-item">Eventos</a>
+            <a href="mis-eventos.html" class="nav-item">Mis Eventos</a>
+            <a href="perfil.html" class="nav-item">Perfil</a>
+            <a href="ayuda.html" class="nav-item">Ayuda</a>
+            <a href="admin.html" class="nav-item active">Administración</a>
+        </div>
+    </nav>
+
+    <div class="admin-container">
+        <aside class="admin-sidebar">
+            <div class="admin-menu">
+                <button class="admin-menu-item active" onclick="mostrarSeccion('dashboard')">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
+                        <rect x="3" y="3" width="7" height="7" stroke="currentColor" stroke-width="2"/>
+                        <rect x="14" y="3" width="7" height="7" stroke="currentColor" stroke-width="2"/>
+                        <rect x="3" y="14" width="7" height="7" stroke="currentColor" stroke-width="2"/>
+                        <rect x="14" y="14" width="7" height="7" stroke="currentColor" stroke-width="2"/>
+                    </svg>
+                    Dashboard
+                </button>
+                <button class="admin-menu-item" onclick="mostrarSeccion('eventos')">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
+                        <rect x="3" y="4" width="18" height="18" rx="2" stroke="currentColor" stroke-width="2"/>
+                        <path d="M16 2V6M8 2V6M3 10H21" stroke="currentColor" stroke-width="2"/>
+                    </svg>
+                    Gestionar Eventos
+                </button>
+                <button class="admin-menu-item" onclick="mostrarSeccion('usuarios')">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
+                        <path d="M17 21V19C17 17.9391 16.5786 16.9217 15.8284 16.1716C15.0783 15.4214 14.0609 15 13 15H5C3.93913 15 2.92172 15.4214 2.17157 16.1716C1.42143 16.9217 1 17.9391 1 19V21" stroke="currentColor" stroke-width="2"/>
+                        <circle cx="9" cy="7" r="4" stroke="currentColor" stroke-width="2"/>
+                        <path d="M23 21V19C22.9993 18.1137 22.7044 17.2528 22.1614 16.5523C21.6184 15.8519 20.8581 15.3516 20 15.13" stroke="currentColor" stroke-width="2"/>
+                        <path d="M16 3.13C16.8604 3.35031 17.623 3.85071 18.1676 4.55232C18.7122 5.25392 19.0078 6.11683 19.0078 7.005C19.0078 7.89318 18.7122 8.75608 18.1676 9.45769C17.623 10.1593 16.8604 10.6597 16 10.88" stroke="currentColor" stroke-width="2"/>
+                    </svg>
+                    Usuarios
+                </button>
+                <button class="admin-menu-item" onclick="mostrarSeccion('inscripciones')">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
+                        <path d="M9 11L12 14L22 4" stroke="currentColor" stroke-width="2"/>
+                        <path d="M21 12V19C21 19.5304 20.7893 20.0391 20.4142 20.4142C20.0391 20.7893 19.5304 21 19 21H5C4.46957 21 3.96086 20.7893 3.58579 20.4142C3.21071 20.0391 3 19.5304 3 19V5C3 4.46957 3.21071 3.96086 3.58579 3.58579C3.96086 3.21071 4.46957 3 5 3H16" stroke="currentColor" stroke-width="2"/>
+                    </svg>
+                    Inscripciones
+                </button>
+                <button class="admin-menu-item" onclick="mostrarSeccion('estadisticas')">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
+                        <path d="M18 20V10" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                        <path d="M12 20V4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                        <path d="M6 20V14" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                    </svg>
+                    Estadísticas
+                </button>
+                <button class="admin-menu-item" onclick="mostrarSeccion('reportes')">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
+                        <path d="M13 2H6C5.46957 2 4.96086 2.21071 4.58579 2.58579C4.21071 2.96086 4 3.46957 4 4V20C4 20.5304 4.21071 21.0391 4.58579 21.4142C4.96086 21.7893 5.46957 22 6 22H18C18.5304 22 19.0391 21.7893 19.4142 21.4142C19.7893 21.0391 20 20.5304 20 20V9L13 2Z" stroke="currentColor" stroke-width="2"/>
+                        <path d="M13 2V9H20" stroke="currentColor" stroke-width="2"/>
+                    </svg>
+                    Reportes
+                </button>
+            </div>
+        </aside>
+
+        <main class="admin-main">
+            <div id="dashboard" class="admin-section active">
+                <h1>Panel de Administración</h1>
+                
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <div class="stat-icon blue">
+                            <svg width="32" height="32" viewBox="0 0 24 24" fill="none">
+                                <path d="M17 21V19C17 17.9391 16.5786 16.9217 15.8284 16.1716C15.0783 15.4214 14.0609 15 13 15H5C3.93913 15 2.92172 15.4214 2.17157 16.1716C1.42143 16.9217 1 17.9391 1 19V21" stroke="currentColor" stroke-width="2"/>
+                                <circle cx="9" cy="7" r="4" stroke="currentColor" stroke-width="2"/>
+                            </svg>
+                        </div>
+                        <div class="stat-info">
+                            <h3>Usuarios Registrados</h3>
+                            <p class="stat-number" id="totalUsuarios">0</p>
+                        </div>
+                    </div>
+
+                    <div class="stat-card">
+                        <div class="stat-icon green">
+                            <svg width="32" height="32" viewBox="0 0 24 24" fill="none">
+                                <rect x="3" y="4" width="18" height="18" rx="2" stroke="currentColor" stroke-width="2"/>
+                                <path d="M16 2V6M8 2V6M3 10H21" stroke="currentColor" stroke-width="2"/>
+                            </svg>
+                        </div>
+                        <div class="stat-info">
+                            <h3>Eventos Activos</h3>
+                            <p class="stat-number" id="totalEventos">0</p>
+                        </div>
+                    </div>
+
+                    <div class="stat-card">
+                        <div class="stat-icon orange">
+                            <svg width="32" height="32" viewBox="0 0 24 24" fill="none">
+                                <path d="M9 11L12 14L22 4" stroke="currentColor" stroke-width="2"/>
+                                <path d="M21 12V19C21 19.5304 20.7893 20.0391 20.4142 20.4142C20.0391 20.7893 19.5304 21 19 21H5C4.46957 21 3.96086 20.7893 3.58579 20.4142C3.21071 20.0391 3 19.5304 3 19V5C3 4.46957 3.21071 3.96086 3.58579 3.58579C3.96086 3.21071 4.46957 3 5 3H16" stroke="currentColor" stroke-width="2"/>
+                            </svg>
+                        </div>
+                        <div class="stat-info">
+                            <h3>Inscripciones Totales</h3>
+                            <p class="stat-number" id="totalInscripciones">0</p>
+                        </div>
+                    </div>
+
+                    <div class="stat-card">
+                        <div class="stat-icon purple">
+                            <svg width="32" height="32" viewBox="0 0 24 24" fill="none">
+                                <circle cx="12" cy="12" r="10" stroke="currentColor" stroke-width="2"/>
+                                <path d="M12 6V12L16 14" stroke="currentColor" stroke-width="2"/>
+                            </svg>
+                        </div>
+                        <div class="stat-info">
+                            <h3>HL Otorgadas</h3>
+                            <p class="stat-number" id="totalHL">0</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="admin-grid">
+                    <div class="admin-card">
+                        <h2>Eventos Recientes</h2>
+                        <div class="recent-list" id="eventosRecientes">
+                            <!-- Se carga dinámicamente -->
+                        </div>
+                    </div>
+
+                    <div class="admin-card">
+                        <h2>Actividad Reciente</h2>
+                        <div class="activity-list" id="actividadReciente">
+                            <!-- Se carga dinámicamente -->
+                        </div>
+                    </div>
+                </div>
+
+                <div class="admin-card">
+                    <h2>Gráfico de Inscripciones</h2>
+                    <canvas id="inscripcionesChart"></canvas>
+                </div>
+            </div>
+
+            <div id="eventos" class="admin-section">
+                <div class="section-header">
+                    <h1>Gestionar Eventos</h1>
+                    <button class="btn-primary" onclick="abrirModalEvento()">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
+                            <path d="M12 5V19" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                            <path d="M5 12H19" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                        </svg>
+                        Crear Evento
+                    </button>
+                </div>
+
+                <div class="table-container">
+                    <table class="admin-table" id="eventosTable">
+                        <thead>
+                            <tr>
+                                <th>Nombre</th>
+                                <th>Categoría</th>
+                                <th>Fecha</th>
+                                <th>Cupos</th>
+                                <th>HL</th>
+                                <th>Estado</th>
+                                <th>Acciones</th>
+                            </tr>
+                        </thead>
+                        <tbody id="eventosTableBody">
+                            <!-- Se carga dinámicamente -->
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <div id="usuarios" class="admin-section">
+                <div class="section-header">
+                    <h1>Gestionar Usuarios</h1>
+                    <div class="search-bar">
+                        <input type="text" placeholder="Buscar usuarios..." onkeyup="buscarUsuarios()">
+                    </div>
+                </div>
+
+                <div class="table-container">
+                    <table class="admin-table" id="usuariosTable">
+                        <thead>
+                            <tr>
+                                <th>Código</th>
+                                <th>Nombre</th>
+                                <th>Correo</th>
+                                <th>Programa</th>
+                                <th>HL</th>
+                                <th>Rol</th>
+                                <th>Acciones</th>
+                            </tr>
+                        </thead>
+                        <tbody id="usuariosTableBody">
+                            <!-- Se carga dinámicamente -->
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <div id="inscripciones" class="admin-section">
+                <div class="section-header">
+                    <h1>Validar Inscripciones</h1>
+                    <select onchange="filtrarInscripciones(this.value)">
+                        <option value="pendientes">Pendientes</option>
+                        <option value="confirmadas">Confirmadas</option>
+                        <option value="todas">Todas</option>
+                    </select>
+                </div>
+
+                <div class="table-container">
+                    <table class="admin-table" id="inscripcionesTable">
+                        <thead>
+                            <tr>
+                                <th>Estudiante</th>
+                                <th>Evento</th>
+                                <th>Fecha Inscripción</th>
+                                <th>Estado</th>
+                                <th>Acciones</th>
+                            </tr>
+                        </thead>
+                        <tbody id="inscripcionesTableBody">
+                            <!-- Se carga dinámicamente -->
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <div id="estadisticas" class="admin-section">
+                <h1>Estadísticas y Análisis</h1>
+                
+                <div class="filters-bar">
+                    <select id="periodoFilter" onchange="actualizarEstadisticas()">
+                        <option value="semestre">Este semestre</option>
+                        <option value="mes">Este mes</option>
+                        <option value="año">Este año</option>
+                    </select>
+                    <select id="carreraFilter" onchange="actualizarEstadisticas()">
+                        <option value="">Todas las carreras</option>
+                        <option value="sistemas">Ing. de Sistemas</option>
+                        <option value="industrial">Ing. Industrial</option>
+                        <option value="civil">Ing. Civil</option>
+                    </select>
+                </div>
+
+                <div class="charts-grid">
+                    <div class="chart-card">
+                        <h3>HL por Estudiante</h3>
+                        <canvas id="hlPorEstudianteChart"></canvas>
+                    </div>
+                    <div class="chart-card">
+                        <h3>HL por Carrera</h3>
+                        <canvas id="hlPorCarreraChart"></canvas>
+                    </div>
+                    <div class="chart-card">
+                        <h3>Eventos Más Populares</h3>
+                        <canvas id="eventosPopularesChart"></canvas>
+                    </div>
+                    <div class="chart-card">
+                        <h3>Tendencia de Inscripciones</h3>
+                        <canvas id="tendenciaChart"></canvas>
+                    </div>
+                </div>
+            </div>
+
+            <div id="reportes" class="admin-section">
+                <h1>Generar Reportes</h1>
+                
+                <div class="reportes-grid">
+                    <div class="reporte-card">
+                        <h3>Reporte de Asistencia</h3>
+                        <p>Genera un reporte detallado de asistencia por evento</p>
+                        <button class="btn-secondary" onclick="generarReporte('asistencia')">Generar</button>
+                    </div>
+                    <div class="reporte-card">
+                        <h3>Reporte de Horas Libres</h3>
+                        <p>Exporta el estado de HL de todos los estudiantes</p>
+                        <button class="btn-secondary" onclick="generarReporte('hl')">Generar</button>
+                    </div>
+                    <div class="reporte-card">
+                        <h3>Reporte por Carrera</h3>
+                        <p>Estadísticas agrupadas por programa académico</p>
+                        <button class="btn-secondary" onclick="generarReporte('carrera')">Generar</button>
+                    </div>
+                    <div class="reporte-card">
+                        <h3>Reporte de Eventos</h3>
+                        <p>Lista completa de eventos con métricas</p>
+                        <button class="btn-secondary" onclick="generarReporte('eventos')">Generar</button>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <div id="eventoModal" class="modal">
+        <div class="modal-content modal-large">
+            <button class="modal-close" onclick="cerrarModalEvento()">&times;</button>
+            <h2 id="eventoModalTitle">Crear Nuevo Evento</h2>
+            <form id="eventoForm" onsubmit="guardarEvento(event)" class="admin-form">
+                <div class="form-group">
+                    <label>Nombre del Evento</label>
+                    <input type="text" id="eventoNombre" required>
+                </div>
+                
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>Categoría</label>
+                        <select id="eventoCategoria" required>
+                            <option value="">Seleccionar...</option>
+                            <option value="Ingeniotic">Ingeniotic</option>
+                            <option value="UNAB Fest">UNAB Fest</option>
+                            <option value="Semana de Ingeniería">Semana de Ingeniería</option>
+                            <option value="Ulibro">Ulibro</option>
+                            <option value="Cultural">Cultural</option>
+                            <option value="Deportivo">Deportivo</option>
+                            <option value="Académico">Académico</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label>Horas Libres</label>
+                        <input type="number" id="eventoHL" min="1" max="10" required>
+                    </div>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>Fecha</label>
+                        <input type="date" id="eventoFecha" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Hora</label>
+                        <input type="time" id="eventoHora" required>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label>Lugar</label>
+                    <input type="text" id="eventoLugar" required>
+                </div>
+
+                <div class="form-group">
+                    <label>Cupos Disponibles</label>
+                    <input type="number" id="eventoCupos" min="1" required>
+                </div>
+
+                <div class="form-group">
+                    <label>Descripción</label>
+                    <textarea id="eventoDescripcion" rows="4" required></textarea>
+                </div>
+
+                <div class="form-actions">
+                    <button type="button" class="btn-secondary" onclick="cerrarModalEvento()">Cancelar</button>
+                    <button type="submit" class="btn-primary">Guardar Evento</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h4>Mi Portal U</h4>
+                    <p>Plataforma oficial de la Universidad Autónoma de Bucaramanga para la gestión de eventos académicos y horas libres.</p>
+                </div>
+                <div class="footer-section">
+                    <h4>Enlaces Rápidos</h4>
+                    <ul class="footer-links">
+                        <li><a href="https://www.unab.edu.co/" target="_blank">UNAB</a></li>
+                        <li><a href="https://biblioteca.unab.edu.co/" target="_blank">Biblioteca</a></li>
+                        <li><a href="https://www.unab.edu.co/admisiones" target="_blank">Admisiones</a></li>
+                        <li><a href="https://www.unab.edu.co/contacto" target="_blank">Contacto</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h4>Soporte</h4>
+                    <p><strong>Correo:</strong> soporte@unab.edu.co</p>
+                    <p><strong>Teléfono:</strong> +57 (7) 643 6111</p>
+                    <p><strong>Horario:</strong> Lun - Vie, 8:00 AM - 6:00 PM</p>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2025 Universidad Autónoma de Bucaramanga - UNAB. Todos los derechos reservados.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="scripts/auth.js"></script>
+    <script src="scripts/admin.js"></script>
+    <script src="scripts/chart.js"></script>
+</body>
+</html>

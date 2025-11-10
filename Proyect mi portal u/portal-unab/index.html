@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mi Portal U - UNAB</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;600;700;800&family=Poppins:wght@500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/global.css">
+    <link rel="stylesheet" href="css/dashboard.css">
+</head>
+<body>
+    <!-- Header Principal -->
+    <header class="main-header">
+        <div class="header-top">
+            <div class="container">
+                <div class="logo-section">
+                    <div class="logo">
+                        <span class="logo-letter">U</span>
+                    </div>
+                    <div>
+                        <h1 class="site-title">Mi Portal U</h1>
+                        <p style="font-size: 0.75rem; color: var(--color-gray-medium); margin: 0;">Universidad Autónoma de Bucaramanga</p>
+                    </div>
+                </div>
+                <nav class="top-nav">
+                    <a href="#" class="nav-link">Servicios Electrónicos</a>
+                    <a href="#" class="nav-link">Servicios para Estudiantes</a>
+                    <a href="#" class="nav-link">Apoyo al Estudiante</a>
+                    <a href="#" class="nav-link">Información Administrativa</a>
+                </nav>
+            </div>
+        </div>
+        <div class="header-user">
+            <div class="container">
+                <div class="user-info">
+                    <p class="greeting" id="greeting">Hoy es, <span id="current-date"></span></p>
+                    <h2 class="user-name" id="user-name">Johan Sebastian Duarte Reyes</h2>
+                    <span class="user-badge">Estudiante</span>
+                </div>
+                <div class="header-actions">
+                    <a href="#" class="header-btn">
+                        <svg width="20" height="20" viewBox="0 0 20 20" fill="none">
+                            <path d="M10 2C6.69 2 4 4.69 4 8C4 11.31 6.69 14 10 14C13.31 14 16 11.31 16 8C16 4.69 13.31 2 10 2ZM10 12C7.79 12 6 10.21 6 8C6 5.79 7.79 4 10 4C12.21 4 14 5.79 14 8C14 10.21 12.21 12 10 12Z" fill="currentColor"/>
+                            <path d="M10 14C6.69 14 2 15.65 2 18V20H18V18C18 15.65 13.31 14 10 14Z" fill="currentColor"/>
+                        </svg>
+                        Hostal
+                    </a>
+                    <a href="#" class="header-btn">
+                        <svg width="20" height="20" viewBox="0 0 20 20" fill="none">
+                            <path d="M10 2C6.69 2 4 4.69 4 8C4 11.31 6.69 14 10 14C13.31 14 16 11.31 16 8C16 4.69 13.31 2 10 2Z" fill="currentColor"/>
+                        </svg>
+                        Contacto
+                    </a>
+                    <a href="#" class="header-btn btn-primary">
+                        <svg width="20" height="20" viewBox="0 0 20 20" fill="none">
+                            <rect x="3" y="3" width="6" height="6" fill="currentColor"/>
+                            <rect x="11" y="3" width="6" height="6" fill="currentColor"/>
+                            <rect x="3" y="11" width="6" height="6" fill="currentColor"/>
+                            <rect x="11" y="11" width="6" height="6" fill="currentColor"/>
+                        </svg>
+                        Accesos rápidos
+                    </a>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Navegación Principal -->
+    <nav class="main-nav">
+        <div class="container">
+            <a href="index.html" class="nav-item active">Inicio</a>
+            <a href="eventos.html" class="nav-item">Eventos</a>
+            <a href="mis-eventos.html" class="nav-item">Mis Eventos</a>
+            <a href="perfil.html" class="nav-item">Perfil</a>
+            <a href="ayuda.html" class="nav-item">Ayuda</a>
+            <a href="admin.html" class="nav-item">Administración</a>
+            <a href="login.html" class="nav-item nav-logout">Cerrar Sesión</a>
+        </div>
+    </nav>
+
+    <!-- Contenido Principal -->
+    <main class="container main-content">
+        <!-- Panel de Usuario -->
+        <section class="user-panel">
+            <div class="panel-card">
+                <h3 class="panel-title">Johan Sebastian</h3>
+                <p class="panel-subtitle">Ingeniería de Sistemas</p>
+                <div class="panel-summary">
+                    <h4>Resumen Rápido</h4>
+                    <div class="summary-item">
+                        <span class="summary-label">Horas Libres</span>
+                        <span class="summary-value" id="hl-current">0/20</span>
+                    </div>
+                    <div class="summary-item">
+                        <span class="summary-label">Eventos Registrados</span>
+                        <span class="summary-value" id="eventos-registrados">0</span>
+                    </div>
+                    <div class="summary-item">
+                        <span class="summary-label">Próximos Eventos</span>
+                        <span class="summary-value" id="eventos-proximos">0</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Bienvenida -->
+        <section class="welcome-section">
+            <h2 class="section-title">Bienvenido al Portal UNAB</h2>
+            <p class="section-description">Gestiona tus horas libres y participa en eventos universitarios</p>
+        </section>
+
+        <!-- Progreso de Horas Libres -->
+        <section class="hl-progress-section">
+            <div class="hl-card">
+                <div class="hl-header">
+                    <h3 class="hl-title">Progreso de Horas Libres</h3>
+                    <button class="btn-export" id="btn-export-pdf">
+                        <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
+                            <path d="M8 12L3 7L4.4 5.55L7 8.15V0H9V8.15L11.6 5.55L13 7L8 12Z" fill="currentColor"/>
+                            <path d="M0 14H16V16H0V14Z" fill="currentColor"/>
+                        </svg>
+                        Exportar PDF
+                    </button>
+                </div>
+                <div class="hl-stats">
+                    <div class="hl-stat">
+                        <span class="hl-number hl-accumulated" id="hl-accumulated">0</span>
+                        <span class="hl-label">Acumuladas</span>
+                    </div>
+                    <div class="hl-stat">
+                        <span class="hl-number hl-remaining" id="hl-remaining">20</span>
+                        <span class="hl-label">Faltantes</span>
+                    </div>
+                    <div class="hl-stat">
+                        <span class="hl-number hl-goal" id="hl-goal">20</span>
+                        <span class="hl-label">Meta</span>
+                    </div>
+                </div>
+                <div class="progress-bar-container">
+                    <div class="progress-bar" id="hl-progress-bar"></div>
+                </div>
+                <p class="hl-percentage" id="hl-percentage">0% completado</p>
+            </div>
+        </section>
+
+        <!-- Próximos Eventos -->
+        <section class="events-section">
+            <div class="section-header">
+                <h3 class="section-title">Próximos Eventos</h3>
+                <a href="eventos.html" class="link-view-all">Ver todos →</a>
+            </div>
+            <div class="events-grid" id="proximos-eventos">
+                <!-- Eventos se cargan dinámicamente -->
+            </div>
+        </section>
+
+        <!-- Accesos Rápidos -->
+        <section class="quick-access-section">
+            <h3 class="section-title">Accesos Rápidos</h3>
+            <div class="quick-access-grid">
+                <a href="eventos.html" class="quick-link">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+                        <path d="M19 4H5C3.89 4 3 4.9 3 6V20C3 21.1 3.89 22 5 22H19C20.11 22 21 21.1 21 20V6C21 4.9 20.11 4 19 4ZM19 20H5V9H19V20Z" fill="currentColor"/>
+                        <rect x="7" y="11" width="2" height="2" fill="currentColor"/>
+                        <rect x="11" y="11" width="2" height="2" fill="currentColor"/>
+                        <rect x="15" y="11" width="2" height="2" fill="currentColor"/>
+                    </svg>
+                    <h4>Ver Calendario</h4>
+                    <p>Consulta todos los eventos disponibles</p>
+                </a>
+                <a href="mis-eventos.html" class="quick-link">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+                        <path d="M9 16.17L4.83 12L3.41 13.41L9 19L21 7L19.59 5.59L9 16.17Z" fill="currentColor"/>
+                    </svg>
+                    <h4>Mis Inscripciones</h4>
+                    <p>Revisa tus eventos registrados</p>
+                </a>
+                <a href="perfil.html" class="quick-link">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+                        <path d="M12 2C6.48 2 2 6.48 2 12C2 17.52 6.48 22 12 22C17.52 22 22 17.52 22 12C22 6.48 17.52 2 12 2ZM12 5C13.66 5 15 6.34 15 8C15 9.66 13.66 11 12 11C10.34 11 9 9.66 9 8C9 6.34 10.34 5 12 5ZM12 19.2C9.5 19.2 7.29 17.92 6 15.98C6.03 13.99 10 12.9 12 12.9C13.99 12.9 17.97 13.99 18 15.98C16.71 17.92 14.5 19.2 12 19.2Z" fill="currentColor"/>
+                    </svg>
+                    <h4>Mi Perfil</h4>
+                    <p>Actualiza tu información personal</p>
+                </a>
+                <a href="ayuda.html" class="quick-link">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+                        <path d="M11 18H13V16H11V18ZM12 2C6.48 2 2 6.48 2 12C2 17.52 6.48 22 12 22C17.52 22 22 17.52 22 12C22 6.48 17.52 2 12 2ZM12 20C7.59 20 4 16.41 4 12C4 7.59 7.59 4 12 4C16.41 4 20 7.59 20 12C20 16.41 16.41 20 12 20ZM12 6C9.79 6 8 7.79 8 10H10C10 8.9 10.9 8 12 8C13.1 8 14 8.9 14 10C14 12 11 11.75 11 15H13C13 12.75 16 12.5 16 10C16 7.79 14.21 6 12 6Z" fill="currentColor"/>
+                    </svg>
+                    <h4>Ayuda / FAQ</h4>
+                    <p>Encuentra respuestas a tus preguntas</p>
+                </a>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="main-footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h4>Mi Portal U</h4>
+                    <p>Tu acceso centralizado a todos los servicios universitarios</p>
+                </div>
+                <div class="footer-section">
+                    <h4>Enlaces Rápidos</h4>
+                    <ul class="footer-links">
+                        <li><a href="https://unab.edu.co" target="_blank">unab.edu.co</a></li>
+                        <li><a href="https://unabdigital.unab.edu.co" target="_blank">UNAB Digital</a></li>
+                        <li><a href="https://www.unab.edu.co/graduados" target="_blank">Impulsa Graduados</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h4>Soporte</h4>
+                    <ul class="footer-links">
+                        <li><a href="#">Ayuda</a></li>
+                        <li><a href="#">Contacto</a></li>
+                        <li><a href="#">FAQ</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>Universidad Autónoma de Bucaramanga© Todos los derechos reservados</p>
+                <p style="font-size: 0.75rem; opacity: 0.7;">Proyecto Diseño de Interfaces de Usuario - Johan Sebastian Valderrama y Johan Sebastian Duarte Reyes</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="js/main.js"></script>
+    <script src="js/dashboard.js"></script>
+</body>
+</html>

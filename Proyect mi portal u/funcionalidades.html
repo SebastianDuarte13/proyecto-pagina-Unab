@@ -1,0 +1,383 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mi Portal U - Funcionalidades Adicionales</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;600;700;800&family=Poppins:wght@500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles/global.css">
+    <link rel="stylesheet" href="styles/dashboard.css">
+    <link rel="stylesheet" href="styles/features.css">
+</head>
+<body>
+    <!-- Header simplificado -->
+    <header class="simple-header">
+        <div class="container">
+            <div class="header-content">
+                <div class="logo-section">
+                    <div class="logo">
+                        <span class="logo-letter">U</span>
+                    </div>
+                    <h1 class="site-title">Mi Portal U</h1>
+                </div>
+                <div class="user-quick">
+                    <!-- Aquí se insertará la campana de notificaciones -->
+                    <span class="theme-toggle" id="themeToggle" onclick="themeManager.toggleTheme()">
+                        <span id="themeIcon">☾</span>
+                    </span>
+                    <span class="user-name-quick" id="user-name-header">Johan Sebastian</span>
+                    <a href="login.html" class="btn-logout">Cerrar Sesión</a>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Navegación -->
+    <nav class="main-nav">
+        <div class="container">
+            <a href="index.html" class="nav-item">Inicio</a>
+            <a href="eventos.html" class="nav-item">Eventos</a>
+            <a href="mis-eventos.html" class="nav-item">Mis Eventos</a>
+            <a href="perfil.html" class="nav-item">Perfil</a>
+            <a href="ayuda.html" class="nav-item">Ayuda</a>
+            <a href="funcionalidades.html" class="nav-item active">Funcionalidades</a>
+        </div>
+    </nav>
+
+    <main class="container main-content">
+        <div class="page-header">
+            <h2 class="page-title">10 Funcionalidades Adicionales</h2>
+            <p class="page-description">Explora todas las características avanzadas de Mi Portal U</p>
+        </div>
+
+        <section class="feature-section">
+            <h3>1. Sistema de Notificaciones en Tiempo Real</h3>
+            <p>Recibe alertas sobre eventos próximos, recordatorios y actualizaciones importantes.</p>
+            <div class="feature-demo">
+                <button class="btn-primary" onclick="testNotification()">Probar Notificación</button>
+                <p class="feature-note">Nota: La campana de notificaciones aparece en el header cuando hay alertas nuevas.</p>
+            </div>
+        </section>
+
+        <section class="feature-section">
+            <h3>2. Exportación de Certificados en PDF</h3>
+            <p>Genera y descarga certificados profesionales de tus eventos completados.</p>
+            <div class="feature-demo">
+                <button class="btn-primary" onclick="testCertificate()">Generar Certificado de Prueba</button>
+                <button class="btn-secondary" onclick="exportarTodosCertificados()">Exportar Todos</button>
+            </div>
+        </section>
+
+        <section class="feature-section">
+            <h3>3. Búsqueda y Filtrado Avanzado</h3>
+            <p>Encuentra eventos con filtros por categoría, modalidad, horas libres, fecha y ubicación.</p>
+            <div class="feature-demo">
+                <div class="advanced-filters-panel" id="advancedFiltersPanel">
+                    <div class="filter-grid">
+                        <div class="filter-group">
+                            <label>Categoría:</label>
+                            <select id="filterCategoria" class="form-control">
+                                <option value="todas">Todas</option>
+                                <option value="academico">Académico</option>
+                                <option value="cultural">Cultural</option>
+                                <option value="deportivo">Deportivo</option>
+                                <option value="social">Social</option>
+                            </select>
+                        </div>
+                        <div class="filter-group">
+                            <label>Modalidad:</label>
+                            <select id="filterModalidad" class="form-control">
+                                <option value="todas">Todas</option>
+                                <option value="presencial">Presencial</option>
+                                <option value="virtual">Virtual</option>
+                                <option value="hibrido">Híbrido</option>
+                            </select>
+                        </div>
+                        <div class="filter-group">
+                            <label>Horas Libres:</label>
+                            <select id="filterHorasLibres" class="form-control">
+                                <option value="todas">Todas</option>
+                                <option value="1-2">1-2 horas</option>
+                                <option value="3-5">3-5 horas</option>
+                                <option value="6-10">6-10 horas</option>
+                                <option value="mas-10">Más de 10 horas</option>
+                            </select>
+                        </div>
+                        <div class="filter-group">
+                            <label>Fecha:</label>
+                            <select id="filterFecha" class="form-control">
+                                <option value="todas">Todas</option>
+                                <option value="hoy">Hoy</option>
+                                <option value="esta-semana">Esta semana</option>
+                                <option value="este-mes">Este mes</option>
+                                <option value="proximo-mes">Próximo mes</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="filter-actions">
+                        <button class="btn-secondary" onclick="resetAllFilters()">Limpiar</button>
+                        <button class="btn-primary" onclick="applyAdvancedFilters()">Aplicar Filtros</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="feature-section">
+            <h3>4. Sistema de Calificación y Feedback</h3>
+            <p>Califica los eventos y comparte tu experiencia con la comunidad universitaria.</p>
+            <div class="feature-demo">
+                <button class="btn-primary" onclick="abrirModalCalificacion(1)">Calificar Evento de Prueba</button>
+                <div id="ratingDemo" style="margin-top: 20px;"></div>
+            </div>
+        </section>
+
+        <section class="feature-section">
+            <h3>5. Dashboard con Estadísticas Visuales</h3>
+            <p>Visualiza tu progreso y estadísticas con gráficos interactivos.</p>
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <div class="stat-icon primary">◆</div>
+                    <div class="stat-value" id="statCompletados">0</div>
+                    <div class="stat-label">Eventos Completados</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon success">★</div>
+                    <div class="stat-value" id="statHoras">0</div>
+                    <div class="stat-label">Horas Libres Acumuladas</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon info">�</div>
+                    <div class="stat-value" id="statInscritos">0</div>
+                    <div class="stat-label">Eventos Inscritos</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon warning">◉</div>
+                    <div class="stat-value" id="statProgreso">0%</div>
+                    <div class="stat-label">Progreso Meta</div>
+                </div>
+            </div>
+            <div class="chart-container">
+                <h4>Eventos por Mes</h4>
+                <div id="chartEventosMes"></div>
+            </div>
+            <div class="chart-container">
+                <h4>Horas por Categoría</h4>
+                <div id="chartHorasCategoria"></div>
+            </div>
+        </section>
+
+        <section class="feature-section">
+            <h3>6. Sistema de Recordatorios Automáticos</h3>
+            <p>Recibe recordatorios 24 horas y 1 hora antes de tus eventos.</p>
+            <div class="feature-demo">
+                <button class="btn-primary" onclick="reminderSystem.requestPermission()">Activar Notificaciones del Navegador</button>
+                <p class="feature-note">Los recordatorios se envían automáticamente para tus eventos próximos.</p>
+            </div>
+        </section>
+
+        <section class="feature-section">
+            <h3>7. Historial de Actividades</h3>
+            <p>Mantén un registro completo de todas tus acciones en el portal.</p>
+            <div class="feature-demo">
+                <div class="activity-timeline" id="activityTimeline">
+                    <!-- Actividades se cargarán aquí -->
+                </div>
+                <button class="btn-secondary" onclick="activityHistory.exportHistory()">Exportar Historial</button>
+            </div>
+        </section>
+
+        <section class="feature-section">
+            <h3>8. Código QR para Registro en Eventos</h3>
+            <p>Genera códigos QR únicos para confirmar tu asistencia a eventos.</p>
+            <div class="feature-demo">
+                <button class="btn-primary" onclick="qrSystem.showQRModal(1, 'Evento de Prueba')">Generar QR de Prueba</button>
+                <p class="feature-note">Presenta este código al ingresar al evento para registrar tu asistencia.</p>
+            </div>
+        </section>
+
+        <section class="feature-section">
+            <h3>9. Modo Oscuro y Personalización</h3>
+            <p>Personaliza la apariencia del portal según tus preferencias.</p>
+            <div class="feature-demo">
+                <button class="btn-primary" onclick="themeManager.toggleTheme()">Alternar Tema Claro/Oscuro</button>
+                <div style="margin-top: 16px;">
+                    <label>Tamaño de Fuente:</label>
+                    <select onchange="themeManager.setFontSize(this.value)" class="form-control" style="max-width: 200px;">
+                        <option value="small">Pequeño</option>
+                        <option value="medium" selected>Mediano</option>
+                        <option value="large">Grande</option>
+                    </select>
+                </div>
+            </div>
+        </section>
+
+        <section class="feature-section">
+            <h3>10. Exportación de Datos Personales</h3>
+            <p>Descarga toda tu información en formatos JSON o CSV.</p>
+            <div class="feature-demo">
+                <button class="btn-primary" onclick="dataExporter.exportProfile()">Exportar Perfil</button>
+                <button class="btn-primary" onclick="dataExporter.exportEventHistory()">Exportar Historial de Eventos</button>
+                <button class="btn-secondary" onclick="dataExporter.exportAsCSV()">Exportar como CSV</button>
+                <button class="btn-secondary" onclick="dataExporter.exportAllData()">Backup Completo</button>
+            </div>
+        </section>
+
+    </main>
+
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h4>Mi Portal U</h4>
+                    <p>Plataforma oficial de la Universidad Autónoma de Bucaramanga para la gestión de eventos académicos y horas libres.</p>
+                </div>
+                <div class="footer-section">
+                    <h4>Enlaces Rápidos</h4>
+                    <ul class="footer-links">
+                        <li><a href="https://www.unab.edu.co/" target="_blank">UNAB</a></li>
+                        <li><a href="https://biblioteca.unab.edu.co/" target="_blank">Biblioteca</a></li>
+                        <li><a href="https://www.unab.edu.co/admisiones" target="_blank">Admisiones</a></li>
+                        <li><a href="https://www.unab.edu.co/contacto" target="_blank">Contacto</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h4>Soporte</h4>
+                    <p><strong>Correo:</strong> soporte@unab.edu.co</p>
+                    <p><strong>Teléfono:</strong> +57 (7) 643 6111</p>
+                    <p><strong>Horario:</strong> Lun - Vie, 8:00 AM - 6:00 PM</p>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2025 Universidad Autónoma de Bucaramanga - UNAB. Todos los derechos reservados.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Scripts -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+    <script src="scripts/auth.js"></script>
+    <script src="scripts/notifications.js"></script>
+    <script src="scripts/certificates.js"></script>
+    <script src="scripts/advanced-search.js"></script>
+    <script src="scripts/rating-system.js"></script>
+    <script src="scripts/additional-features.js"></script>
+    <script>
+        // Inicializar demos
+        document.addEventListener('DOMContentLoaded', () => {
+            // Cargar estadísticas
+            const stats = dashboardStats.getStats();
+            document.getElementById('statCompletados').textContent = stats.totalEventosCompletados;
+            document.getElementById('statHoras').textContent = stats.totalHorasLibres;
+            document.getElementById('statInscritos').textContent = stats.totalEventosInscritos;
+            document.getElementById('statProgreso').textContent = stats.porcentajeProgreso + '%';
+
+            // Renderizar gráficos
+            if (Object.keys(stats.eventosPorMes).length > 0) {
+                dashboardStats.renderChart('chartEventosMes', 'bar', stats.eventosPorMes);
+            }
+            if (Object.keys(stats.horasPorCategoria).length > 0) {
+                dashboardStats.renderChart('chartHorasCategoria', 'pie', stats.horasPorCategoria);
+            }
+
+            // Cargar historial de actividades
+            loadActivityTimeline();
+        });
+
+        function testNotification() {
+            if (window.notificationSystem) {
+                notificationSystem.addNotification({
+                    type: 'recordatorio',
+                    title: 'Notificación de Prueba',
+                    message: '¡El sistema de notificaciones está funcionando correctamente!',
+                    timestamp: new Date().toISOString()
+                });
+                alert('Notificación creada. Revisa la campana en el header.');
+            }
+        }
+
+        function testCertificate() {
+            const eventoDemo = {
+                id: 1,
+                nombre: 'Workshop de Desarrollo Web',
+                fecha: new Date().toISOString(),
+                horasLibres: 5
+            };
+            certificateExporter.generateCertificate(eventoDemo);
+        }
+
+        function loadActivityTimeline() {
+            const activities = activityHistory.getActivities(10);
+            const timeline = document.getElementById('activityTimeline');
+            
+            if (activities.length === 0) {
+                timeline.innerHTML = '<p class="no-activities">No hay actividades registradas aún.</p>';
+                return;
+            }
+
+            timeline.innerHTML = activities.map(activity => `
+                <div class="activity-item">
+                    <div class="activity-header">
+                        <span class="activity-type">${activity.type}</span>
+                        <span class="activity-time">${new Date(activity.timestamp).toLocaleString('es-ES')}</span>
+                    </div>
+                    <div class="activity-description">${activity.description}</div>
+                </div>
+            `).join('');
+        }
+
+        // Registrar algunas actividades de ejemplo
+        if (activityHistory.getActivities().length === 0) {
+            activityHistory.addActivity('login', 'Inicio de sesión en el portal');
+            activityHistory.addActivity('perfil', 'Actualización de información del perfil');
+            activityHistory.addActivity('inscripcion', 'Inscripción en evento "Workshop de Desarrollo Web"');
+        }
+    </script>
+
+    <style>
+        .feature-section {
+            background: white;
+            border-radius: 12px;
+            padding: 32px;
+            margin: 24px 0;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+        }
+
+        .feature-section h3 {
+            color: var(--color-dark-blue);
+            margin-bottom: 12px;
+        }
+
+        .feature-section > p {
+            color: var(--color-gray-dark);
+            margin-bottom: 20px;
+        }
+
+        .feature-demo {
+            background: var(--color-gray-light);
+            padding: 20px;
+            border-radius: 8px;
+            margin-top: 16px;
+        }
+
+        .feature-demo button {
+            margin-right: 12px;
+            margin-bottom: 12px;
+        }
+
+        .feature-note {
+            margin-top: 16px;
+            font-size: 0.9rem;
+            color: var(--color-gray-medium);
+            font-style: italic;
+        }
+
+        .no-activities {
+            text-align: center;
+            padding: 40px;
+            color: var(--color-gray-medium);
+        }
+    </style>
+</body>
+</html>
